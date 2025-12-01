@@ -1,0 +1,18 @@
+[
+  {
+    "ContainingType": "CheckController",
+    "Method": "Verify",
+    "RelativePath": "api/Check",
+    "HttpMethod": "POST",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "req",
+        "Type": "CheckRequest",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  }
+]

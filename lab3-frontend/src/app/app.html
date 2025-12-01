@@ -1,0 +1,29 @@
+<div style="text-align:center; margin-top: 50px; font-family: sans-serif;">
+  <h1>🔗 Blockchain ML Verifier</h1>
+  
+  <div style="border:1px solid #ccc; padding:20px; display:inline-block; border-radius:10px;">
+    <input [(ngModel)]="certId" placeholder="Enter Certificate ID" style="padding:10px; width:200px;">
+    <button (click)="verify()" style="padding:10px; margin-left:10px; cursor:pointer;">Check</button>
+  </div>
+
+  <p *ngIf="status === 'loading'">⏳ Analyzing transaction patterns...</p>
+
+  <p *ngIf="status === 'error'" style="color:red; font-weight:bold;">❌ {{errorMsg}}</p>
+
+  <div *ngIf="status === 'verified'" style="background:#d4edda; color:#155724; padding:20px; margin:20px auto; width:300px; border-radius:5px;">
+    <h2>✅ VERIFIED</h2>
+    <p>Anomaly Score: {{score | number:'1.2-2'}} (Low)</p>
+    <p>Gas Used: {{gas}}</p>
+  </div>
+
+  <div *ngIf="status === 'suspicious'" style="background:#f8d7da; color:#721c24; padding:20px; margin:20px auto; width:300px; border-radius:5px;">
+    <h2>⚠️ SUSPICIOUS</h2>
+    <p>Anomaly Score: {{score | number:'1.2-2'}} (High)</p>
+    <p>Gas Used: {{gas}}</p>
+    <b>Transaction flagged for manual review.</b>
+  </div>
+
+  <p style="margin-top:20px; color:#666;">
+    <i>Tip: Enter any ID ending with "BAD" to simulate fraud.</i>
+  </p>
+</div>
